@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jinan Yier CNC - Leading Smart Manufacturing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+        }
+
+        .workshop-card {
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .workshop-card img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .workshop-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .workshop-overlay {
+            background: linear-gradient(0deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .workshop-card:hover .workshop-overlay {
+            opacity: 1;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.65)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .lang-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .lang-menu {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: white;
+            min-width: 160px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem 0;
+            z-index: 100;
+        }
+        .lang-dropdown:hover .lang-menu {
+            display: block;
+        }
+        .lang-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            color: #475569;
+            transition: background 0.2s;
+        }
+        .lang-item:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+        .flag-icon {
+            width: 20px;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .gradient-mesh {
+            background-image: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.05) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, rgba(30, 64, 175, 0.05) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="text-slate-800 gradient-mesh">
+
+    <!-- 导航栏 (Navigation) -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm transition-all duration-300 py-4" id="mainNav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-12">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold tracking-tighter text-blue-700 uppercase">YIER<span class="text-slate-900">CNC</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="font-medium text-slate-600 hover:text-blue-600 transition">Home</a>
+                    <a href="#product" class="font-medium text-slate-600 hover:text-blue-600 transition">Product</a>
+                    <a href="#news" class="font-medium text-slate-600 hover:text-blue-600 transition">News</a>
+                    
+                    <div class="lang-dropdown">
+                        <button class="flex items-center space-x-2 text-slate-600 font-medium hover:text-blue-600">
+                            <i class="fas fa-globe"></i>
+                            <span>English</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="lang-menu shadow-2xl">
+                            <a href="#" class="lang-item"><img src="https://flagcdn.com/w20/us.png" class="flag-icon" alt="English"> English</a>
+                            <a href="#" class="lang-item"><img src="https://flagcdn.com/w20/es.png" class="flag-icon" alt="Spanish"> Spanish</a>
+                            <a href="#" class="lang-item"><img src="https://flagcdn.com/w20/pt.png" class="flag-icon" alt="Portuguese"> Portuguese</a>
+                            <a href="#" class="lang-item"><img src="https://flagcdn.com/w20/kr.png" class="flag-icon" alt="Korean"> Korean</a>
+                        </div>
+                    </div>
+
+                    <a href="mailto:sales@yier-cnc.com" class="bg-blue-600 text-white px-6 py-2.5 rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-200 text-sm font-semibold">Contact Us</a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-600"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄板块 (Hero Section) -->
+    <header class="h-screen flex items-center justify-center hero-gradient text-white text-center px-4 relative overflow-hidden">
+        <div class="max-w-4xl relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight drop-shadow-lg">Precision Engineering Excellence</h1>
+            <p class="text-xl md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto">Providing advanced PVC window seamless welding machine, smart manufacturing solutions for global industrial progress.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#product" class="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-md text-lg font-semibold transition transform hover:-translate-y-1 shadow-xl shadow-blue-900/40">Explore Products</a>
+                <a href="mailto:sales@yier-cnc.com" class="bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white px-10 py-4 rounded-md text-lg font-semibold transition">Technical Support</a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#f8fafc] to-transparent"></div>
+    </header>
+
+    <!-- 统计 (Stats) -->
+    <section class="py-12 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold mb-2">25+</div>
+                <div class="text-blue-300/60 text-xs uppercase tracking-widest font-bold">Years Experience</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">150k</div>
+                <div class="text-blue-300/60 text-xs uppercase tracking-widest font-bold">SQM Facility</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">800+</div>
+                <div class="text-blue-300/60 text-xs uppercase tracking-widest font-bold">Expert Engineers</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold mb-2">99.9%</div>
+                <div class="text-blue-300/60 text-xs uppercase tracking-widest font-bold">Quality Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 产品展示 (Product Gallery) -->
+    <section id="product" class="py-24 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-100/30 blur-[120px] rounded-full -mr-20 -mt-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 uppercase tracking-tight">Our Products</h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-blue-700 mx-auto mb-6"></div>
+                <p class="text-slate-500 max-w-2xl mx-auto text-lg italic opacity-80">"Precision in every move, excellence in every detail."</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="workshop-card h-80 rounded-3xl group shadow-xl shadow-slate-200/50">
+                    <img src="https://images.unsplash.com/photo-1565173385805-4c07c4155a04?auto=format&fit=crop&q=80&w=1000" alt="CNC Workshop" class="w-full h-full object-cover">
+                    <div class="workshop-overlay absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="text-white text-xl font-bold uppercase tracking-wide">Precision CNC Center</h3>
+                        <p class="text-blue-200 text-sm mt-2 font-medium">120+ High-precision machining units.</p>
+                    </div>
+                </div>
+
+                <div class="workshop-card h-80 rounded-3xl group shadow-xl shadow-slate-200/50">
+                    <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&q=80&w=1000" alt="Assembly Line" class="w-full h-full object-cover">
+                    <div class="workshop-overlay absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="text-white text-xl font-bold uppercase tracking-wide">Automated Assembly</h3>
+                        <p class="text-blue-200 text-sm mt-2 font-medium">Industry-leading automated production lines.</p>
+                    </div>
+                </div>
+
+                <div class="workshop-card h-80 rounded-3xl group shadow-xl shadow-slate-200/50">
+                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&q=80&w=1000" alt="Robotics" class="w-full h-full object-cover">
+                    <div class="workshop-overlay absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="text-white text-xl font-bold uppercase tracking-wide">Robotic Welding</h3>
+                        <p class="text-blue-200 text-sm mt-2 font-medium">Advanced laser welding technology.</p>
+                    </div>
+                </div>
+
+                <div class="workshop-card h-80 rounded-3xl group lg:col-span-2 shadow-xl shadow-slate-200/50">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=1500" alt="Control Room" class="w-full h-full object-cover">
+                    <div class="workshop-overlay absolute inset-0 flex flex-col justify-end p-8 text-left">
+                        <h3 class="text-white text-2xl font-bold uppercase tracking-wide">Digital Monitoring</h3>
+                        <p class="text-blue-200 text-sm mt-2 font-medium">Real-time intelligent production management system.</p>
+                    </div>
+                </div>
+
+                <div class="workshop-card h-80 rounded-3xl group shadow-xl shadow-slate-200/50">
+                    <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a1930?auto=format&fit=crop&q=80&w=1000" alt="Lab" class="w-full h-full object-cover">
+                    <div class="workshop-overlay absolute inset-0 flex flex-col justify-end p-8">
+                        <h3 class="text-white text-xl font-bold uppercase tracking-wide">QC Laboratory</h3>
+                        <p class="text-blue-200 text-sm mt-2 font-medium">Certified testing for consistent quality control.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行业新闻 (Industry News) -->
+    <section id="news" class="py-24 relative overflow-hidden">
+        <div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-b from-transparent to-blue-100/20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold uppercase tracking-tight text-slate-900">Industry News</h2>
+                <p class="text-slate-500 mt-4 max-w-lg mx-auto">Innovative solutions and manufacturing excellence from Jinan to the world.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="bg-white/60 backdrop-blur-md p-10 rounded-[2.5rem] shadow-sm border border-white hover:shadow-2xl hover:bg-white transition-all duration-500 group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 transition-transform group-hover:scale-110">
+                        <i class="fas fa-microchip text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 uppercase text-slate-800">Advanced R&D</h4>
+                    <p class="text-slate-500 leading-relaxed text-sm">Innovative CNC technology development focused on precision and user efficiency.</p>
+                </div>
+
+                <div class="bg-white/60 backdrop-blur-md p-10 rounded-[2.5rem] shadow-sm border border-white hover:shadow-2xl hover:bg-white transition-all duration-500 group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 transition-transform group-hover:scale-110">
+                        <i class="fas fa-industry text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 uppercase text-slate-800">Global Supply</h4>
+                    <p class="text-slate-500 leading-relaxed text-sm">Efficient manufacturing capability with a robust international service network.</p>
+                </div>
+
+                <div class="bg-white/60 backdrop-blur-md p-10 rounded-[2.5rem] shadow-sm border border-white hover:shadow-2xl hover:bg-white transition-all duration-500 group">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-blue-200 transition-transform group-hover:scale-110">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 uppercase text-slate-800">Rigorous Quality</h4>
+                    <p class="text-slate-500 leading-relaxed text-sm">Strict quality assurance protocols ensuring durable and high-performing equipment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 (Footer) -->
+    <footer class="bg-gradient-to-b from-slate-900 to-black text-slate-500 py-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <span class="text-2xl font-bold tracking-tighter text-blue-500 uppercase">YIER<span class="text-white">CNC</span></span>
+                </div>
+                <div class="flex space-x-8 text-2xl">
+                    <a href="#" class="hover:text-blue-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-blue-400 transition-colors"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between gap-6 text-[10px] uppercase tracking-[0.2em] font-bold opacity-50 text-center md:text-left">
+                <p>© 2026 Jinan Yier CNC Equipment Co.,ltd</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition">Terms</a>
+                    <a href="#" class="hover:text-white transition">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 80) {
+                nav.classList.remove('py-4', 'bg-white/80');
+                nav.classList.add('py-2', 'bg-white/100', 'shadow-xl');
+            } else {
+                nav.classList.add('py-4', 'bg-white/80');
+                nav.classList.remove('py-2', 'bg-white/100', 'shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
